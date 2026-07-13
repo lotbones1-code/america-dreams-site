@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>America Dreams — Independent American Media. Owned by no one.</title>
+<meta name="description" content="America Dreams is independent American media — unbought, culture-first, and built to a higher standard. Owned by no one. Loyal to America." />
+<meta name="theme-color" content="#0B1B2E" />
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="America Dreams — Owned by no one." />
+<meta property="og:description" content="Independent American media. Unbought. Culture-first. Built to a higher standard." />
+<meta property="og:site_name" content="America Dreams" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B1B2E'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23C8102E' font-family='Georgia,serif'%3E%E2%98%85%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#0B1B2E;
+    --navy-2:#0f2237;
+    --paper:#F4F1E8;
+    --paper-dim:#e7e2d3;
+    --red:#C8102E;
+    --ink:#141b24;
+    --muted:#5c6773;
+    --slate:#9FB3C8;
+    --rule:rgba(11,27,46,.14);
+    --maxw:1180px;
+    --serif:"Playfair Display",Georgia,serif;
+    --display:"Libre Caslon Display",Georgia,serif;
+    --cond:"Barlow Condensed",Arial,sans-serif;
+    --sans:"Barlow","Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);
+    background:var(--paper);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  /* subtle paper grain */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(18px,5vw,44px);position:relative;z-index:2}
+  .eyebrow{font-family:var(--cond);text-transform:uppercase;letter-spacing:.28em;font-weight:600}
+
+  /* ---------- top ticker ---------- */
+  .ticker{background:var(--navy);color:var(--slate);font-family:var(--cond);
+    text-transform:uppercase;letter-spacing:.22em;font-size:11.5px;border-bottom:1px solid rgba(159,179,200,.16)}
+  .ticker .wrap{display:flex;justify-content:space-between;align-items:center;height:38px}
+  .ticker .live{color:var(--paper);display:flex;align-items:center;gap:8px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(200,16,46,.6);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(200,16,46,.55)}70%{box-shadow:0 0 0 9px rgba(200,16,46,0)}100%{box-shadow:0 0 0 0 rgba(200,16,46,0)}}
+  .ticker .right{color:var(--slate)}
+
+  /* ---------- masthead ---------- */
+  header.mast{background:var(--navy);color:var(--paper);position:relative;overflow:hidden}
+  header.mast::after{content:"";position:absolute;inset:0;background:
+    radial-gradient(120% 80% at 50% -10%, rgba(159,179,200,.10), transparent 60%);pointer-events:none}
+  .mast .wrap{padding-top:34px;padding-bottom:30px;text-align:center;position:relative}
+  .star{color:var(--red);font-size:26px;line-height:1;display:inline-block;transform:translateY(2px)}
+  .brandmark{
+    font-family:var(--display);
+    font-weight:400;
+    font-size:clamp(44px,9vw,120px);
+    letter-spacing:.02em;
+    line-height:.92;
+    margin:14px 0 12px;
+    color:var(--paper);
+  }
+  .brandmark .amp{color:var(--paper)}
+  .motto{font-family:var(--cond);text-transform:uppercase;letter-spacing:.42em;
+    font-size:clamp(10px,1.5vw,13px);color:var(--slate);font-weight:600}
+  .mast-rules{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:16px}
+  .mast-rules span{height:1px;width:min(120px,22vw);background:linear-gradient(90deg,transparent,rgba(159,179,200,.6))}
+  .mast-rules span:last-child{background:linear-gradient(90deg,rgba(159,179,200,.6),transparent)}
+  .mast-rules b{font-family:var(--cond);color:var(--red);letter-spacing:.3em;font-size:12px;text-transform:uppercase;font-weight:700}
+
+  nav.sections{border-top:1px solid rgba(159,179,200,.16);border-bottom:3px double rgba(159,179,200,.30)}
+  nav.sections .wrap{display:flex;gap:clamp(14px,3vw,34px);justify-content:center;flex-wrap:wrap;padding:12px 0}
+  nav.sections a{font-family:var(--cond);text-transform:uppercase;letter-spacing:.2em;font-size:13px;
+    color:var(--slate);font-weight:600;transition:color .2s}
+  nav.sections a:hover{color:var(--paper)}
+
+  /* ---------- hero / lede ---------- */
+  .hero{background:var(--navy);color:var(--paper);position:relative}
+  .hero .wrap{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(26px,5vw,64px);
+    padding-top:clamp(34px,5vw,60px);padding-bottom:clamp(40px,6vw,72px);align-items:start}
+  .lede-kicker{color:var(--red);font-size:12px;margin-bottom:18px}
+  .lede{font-family:var(--serif);font-weight:900;font-size:clamp(30px,5vw,62px);line-height:1.02;
+    letter-spacing:-.01em}
+  .lede em{font-style:italic;color:var(--slate);font-weight:500}
+  .lede-sub{font-family:var(--serif);font-style:italic;font-size:clamp(17px,2.2vw,23px);
+    color:var(--slate);margin-top:22px;max-width:34ch;line-height:1.4}
+  .lede-cta{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+  .btn{font-family:var(--cond);text-transform:uppercase;letter-spacing:.18em;font-weight:600;
+    font-size:14px;padding:13px 24px;border:1px solid var(--red);color:var(--paper);
+    background:var(--red);transition:.2s;cursor:pointer;display:inline-block}
+  .btn:hover{background:transparent;color:var(--paper)}
+  .btn.ghost{background:transparent;border-color:rgba(159,179,200,.5);color:var(--slate)}
+  .btn.ghost:hover{border-color:var(--paper);color:var(--paper)}
+
+  .creed{border-left:2px solid var(--red);padding:6px 0 6px 22px}
+  .creed h3{font-family:var(--cond);text-transform:uppercase;letter-spacing:.24em;color:var(--red);
+    font-size:12px;margin-bottom:16px;font-weight:700}
+  .creed p{font-family:var(--serif);font-size:clamp(16px,1.9vw,19px);line-height:1.5;color:var(--paper);margin-bottom:14px}
+  .creed p:last-child{color:var(--slate);font-style:italic}
+
+  /* ---------- stands-for band ---------- */
+  .band{background:var(--paper);border-bottom:1px solid var(--rule)}
+  .band .wrap{padding:clamp(40px,6vw,68px) clamp(18px,5vw,44px)}
+  .band-head{display:flex;align-items:baseline;gap:18px;margin-bottom:34px}
+  .band-head .eyebrow{color:var(--red);font-size:13px}
+  .band-head .line{flex:1;height:1px;background:var(--rule)}
+  .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,3vw,40px)}
+  .pillar{position:relative;padding-top:20px;border-top:2px solid var(--navy)}
+  .pillar .num{font-family:var(--serif);font-style:italic;color:var(--red);font-size:15px;margin-bottom:10px}
+  .pillar h4{font-family:var(--serif);font-weight:700;font-size:clamp(19px,2.3vw,25px);
+    line-height:1.05;margin-bottom:10px;color:var(--navy)}
+  .pillar p{font-size:15px;line-height:1.6;color:var(--muted)}
+
+  /* ---------- latest grid ---------- */
+  .latest{background:var(--paper)}
+  .latest .wrap{padding:clamp(44px,6vw,72px) clamp(18px,5vw,44px)}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:8px}
+  .sec-head h2{font-family:var(--display);font-weight:400;font-size:clamp(30px,4.6vw,52px);color:var(--navy);line-height:1}
+  .sec-head .line{flex:1;height:2px;background:var(--navy)}
+  .sec-sub{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:16px;margin-bottom:36px}
+
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(20px,2.4vw,34px)}
+  article.card{grid-column:span 4;display:flex;flex-direction:column;cursor:pointer}
+  /* lead story spans wider */
+  article.card.lead{grid-column:span 8;border-bottom:1px solid var(--rule);padding-bottom:26px}
+  article.card.rail{grid-column:span 4}
+  @media(min-width:861px){
+    .grid > .lead{grid-row:span 2}
+  }
+  .thumb{position:relative;aspect-ratio:16/10;overflow:hidden;border:1px solid var(--rule);
+    background:var(--navy)}
+  .card.lead .thumb{aspect-ratio:16/9}
+  .thumb .cat{position:absolute;top:0;left:0;background:var(--red);color:var(--paper);
+    font-family:var(--cond);text-transform:uppercase;letter-spacing:.18em;font-size:11px;font-weight:700;padding:6px 12px;z-index:2}
+  .thumb .art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    transition:transform .5s ease}
+  .card:hover .thumb .art{transform:scale(1.04)}
+  .thumb .art svg{width:100%;height:100%}
+  .card h3{font-family:var(--serif);font-weight:700;line-height:1.06;color:var(--navy);
+    margin:16px 0 8px;font-size:clamp(20px,2.3vw,26px);transition:color .2s}
+  .card.lead h3{font-size:clamp(28px,4vw,44px);font-weight:900;letter-spacing:-.01em}
+  .card:hover h3{color:var(--red)}
+  .card p.dek{font-size:15px;line-height:1.55;color:var(--muted);margin-bottom:12px}
+  .card.lead p.dek{font-family:var(--serif);font-size:18px;line-height:1.5}
+  .byline{font-family:var(--cond);text-transform:uppercase;letter-spacing:.16em;font-size:11.5px;
+    color:var(--navy);font-weight:600;margin-top:auto}
+  .byline .sep{color:var(--red);margin:0 8px}
+  .rail-list{display:flex;flex-direction:column}
+  .rail-item{padding:18px 0;border-top:1px solid var(--rule);cursor:pointer}
+  .rail-item:first-child{border-top:none;padding-top:0}
+  .rail-item .cat{font-family:var(--cond);text-transform:uppercase;letter-spacing:.18em;
+    font-size:11px;color:var(--red);font-weight:700}
+  .rail-item h4{font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.1;
+    color:var(--navy);margin:7px 0 6px;transition:color .2s}
+  .rail-item:hover h4{color:var(--red)}
+  .rail-item p{font-size:13.5px;color:var(--muted);line-height:1.5}
+
+  /* ---------- subscribe ---------- */
+  .subscribe{background:var(--navy);color:var(--paper);position:relative;overflow:hidden}
+  .subscribe::before{content:"★";position:absolute;font-family:Georgia,serif;color:rgba(200,16,46,.10);
+    font-size:min(46vw,540px);right:-6vw;top:50%;transform:translateY(-50%);line-height:1;pointer-events:none}
+  .subscribe .wrap{padding:clamp(48px,7vw,88px) clamp(18px,5vw,44px);text-align:center;position:relative;z-index:2}
+  .subscribe .eyebrow{color:var(--red);font-size:13px;margin-bottom:20px}
+  .subscribe h2{font-family:var(--display);font-weight:400;font-size:clamp(30px,5vw,58px);
+    line-height:1.02;max-width:16ch;margin:0 auto 18px}
+  .subscribe p.blurb{font-family:var(--serif);font-style:italic;color:var(--slate);
+    font-size:clamp(16px,2vw,20px);max-width:44ch;margin:0 auto 34px;line-height:1.5}
+  form.sub{display:flex;gap:0;max-width:520px;margin:0 auto;border:1px solid rgba(159,179,200,.4)}
+  form.sub input{flex:1;background:transparent;border:none;color:var(--paper);
+    font-family:var(--sans);font-size:16px;padding:16px 20px;outline:none}
+  form.sub input::placeholder{color:rgba(159,179,200,.7)}
+  form.sub button{border:none;background:var(--red);color:var(--paper);font-family:var(--cond);
+    text-transform:uppercase;letter-spacing:.16em;font-weight:700;font-size:14px;padding:0 26px;cursor:pointer;transition:.2s}
+  form.sub button:hover{background:#a50d26}
+  .sub-note{font-family:var(--cond);text-transform:uppercase;letter-spacing:.18em;font-size:11px;
+    color:var(--slate);margin-top:16px}
+  .sub-ok{display:none;font-family:var(--serif);font-style:italic;color:var(--paper);font-size:18px;margin-top:20px}
+
+  /* ---------- footer ---------- */
+  footer{background:#081422;color:var(--slate);border-top:3px double rgba(159,179,200,.28)}
+  footer .wrap{padding:clamp(40px,5vw,60px) clamp(18px,5vw,44px)}
+  .foot-top{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;flex-wrap:wrap}
+  .foot-brand .fm{font-family:var(--display);font-size:30px;color:var(--paper);letter-spacing:.02em}
+  .foot-brand .fstar{color:var(--red);margin-right:8px}
+  .foot-brand p{font-family:var(--serif);font-style:italic;margin-top:8px;font-size:15px;max-width:30ch}
+  .foot-cols{display:flex;gap:clamp(30px,6vw,72px);flex-wrap:wrap}
+  .foot-col h5{font-family:var(--cond);text-transform:uppercase;letter-spacing:.2em;color:var(--paper);
+    font-size:12px;margin-bottom:14px;font-weight:700}
+  .foot-col a{display:block;font-size:14px;padding:5px 0;color:var(--slate);transition:color .2s}
+  .foot-col a:hover{color:var(--paper)}
+  .foot-bar{margin-top:44px;padding-top:22px;border-top:1px solid rgba(159,179,200,.14);
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-family:var(--cond);text-transform:uppercase;letter-spacing:.16em;font-size:11.5px}
+  .foot-bar .red{color:var(--red)}
+
+  /* ---------- reveal animation ---------- */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  [data-stag]{transition-delay:calc(var(--i,0) * 80ms)}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:860px){
+    .hero .wrap{grid-template-columns:1fr}
+    .pillars{grid-template-columns:repeat(2,1fr);gap:26px}
+    article.card,article.card.lead,article.card.rail{grid-column:span 12}
+    .grid > .lead{grid-row:auto}
+    .card.lead h3{font-size:clamp(26px,7vw,36px)}
+    .ticker .right{display:none}
+  }
+  @media(max-width:520px){
+    .pillars{grid-template-columns:1fr}
+    form.sub{flex-direction:column;border:none;gap:10px}
+    form.sub input{border:1px solid rgba(159,179,200,.4)}
+    form.sub button{padding:15px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .dot{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ticker -->
+<div class="ticker">
+  <div class="wrap">
+    <span class="live"><span class="dot"></span>Independent American Media</span>
+    <span class="right">Owned by no one &nbsp;·&nbsp; Loyal to America</span>
+  </div>
+</div>
+
+<!-- masthead -->
+<header class="mast">
+  <div class="wrap">
+    <div class="star">&#9733;</div>
+    <div class="brandmark">America Dreams</div>
+    <div class="motto">Independent &nbsp;·&nbsp; American &nbsp;·&nbsp; Unbought</div>
+    <div class="mast-rules"><span></span><b>E Pluribus Unum</b><span></span></div>
+  </div>
+</header>
+
+<!-- section nav -->
+<nav class="sections">
+  <div class="wrap">
+    <a href="#latest">Latest</a>
+    <a href="#creed">The Creed</a>
+    <a href="#stands">What We Stand For</a>
+    <a href="#latest">Culture</a>
+    <a href="#latest">America</a>
+    <a href="#subscribe">Subscribe</a>
+  </div>
+</nav>
+
+<!-- hero -->
+<section class="hero">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow lede-kicker">The Founding Dispatch</div>
+      <h1 class="lede">Independent American media.<br /><em>Owned by no one.</em></h1>
+      <p class="lede-sub">A sharper, higher-standard voice for the country — unbought, culture-first, and built for the way people actually watch.</p>
+      <div class="lede-cta">
+        <a href="#subscribe" class="btn">Join the Dispatch</a>
+        <a href="#creed" class="btn ghost">Read the Creed</a>
+      </div>
+    </div>
+    <div class="creed reveal" id="creed" data-stag style="--i:1">
+      <h3>Why We Exist</h3>
+      <p>For fifty years, a handful of companies decided what a whole country was allowed to know. That monopoly is over.</p>
+      <p>We answer to readers, not donors, not a party, not a platform's mood. Sharp takes, real production value, an optimistic-America core.</p>
+      <p>We punch at institutions and bad ideas — never at people. That's the whole rule.</p>
+    </div>
+  </div>
+</section>
+
+<!-- what we stand for -->
+<section class="band" id="stands">
+  <div class="wrap">
+    <div class="band-head reveal">
+      <span class="eyebrow">What We Stand For</span>
+      <span class="line"></span>
+    </div>
+    <div class="pillars">
+      <div class="pillar reveal" data-stag style="--i:0">
+        <div class="num">i.</div>
+        <h4>Unbought</h4>
+        <p>No parent conglomerate, no billionaire's agenda, no ad network setting the edit. Independence you can actually verify.</p>
+      </div>
+      <div class="pillar reveal" data-stag style="--i:1">
+        <div class="num">ii.</div>
+        <h4>Higher Standard</h4>
+        <p>Excellence isn't a bad word. Better writing, better film, better arguments. Low standards are the real cruelty.</p>
+      </div>
+      <div class="pillar reveal" data-stag style="--i:2">
+        <div class="num">iii.</div>
+        <h4>Culture First</h4>
+        <p>Not politics-only doom. Art, tech, family, faith, ambition — the whole American story, told like it matters.</p>
+      </div>
+      <div class="pillar reveal" data-stag style="--i:3">
+        <div class="num">iv.</div>
+        <h4>Made for Now</h4>
+        <p>Native to short-form video and the open web. The story gets out before anyone can spin it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- latest -->
+<section class="latest" id="latest">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>The Latest</h2>
+      <span class="line"></span>
+    </div>
+    <p class="sec-sub reveal">Dispatches, films, and arguments — a preview of the voice.</p>
+
+    <div class="grid">
+      <!-- lead story -->
+      <article class="card lead reveal" data-stag style="--i:0">
+        <div class="thumb">
+          <span class="cat">Media</span>
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <rect width="800" height="450" fill="#0B1B2E"/>
+              <g stroke="#1c3350" stroke-width="1">
+                <path d="M0 90 H800 M0 180 H800 M0 270 H800 M0 360 H800"/>
+              </g>
+              <rect x="60" y="60" width="360" height="20" fill="#22384f"/>
+              <rect x="60" y="96" width="300" height="12" fill="#1a2f47"/>
+              <rect x="60" y="120" width="330" height="12" fill="#1a2f47"/>
+              <rect x="60" y="144" width="260" height="12" fill="#1a2f47"/>
+              <circle cx="620" cy="150" r="70" fill="none" stroke="#C8102E" stroke-width="3"/>
+              <path d="M620 100 v100 M570 150 h100" stroke="#C8102E" stroke-width="3"/>
+              <text x="60" y="300" font-family="Georgia,serif" font-size="120" fill="#F4F1E8" font-style="italic">“</text>
+              <rect x="150" y="300" width="520" height="16" fill="#2a4562"/>
+              <rect x="150" y="332" width="430" height="16" fill="#22384f"/>
+              <text x="740" y="420" text-anchor="end" font-family="Georgia,serif" font-size="20" fill="#C8102E">★</text>
+            </svg>
+          </div>
+        </div>
+        <h3>You Are the Media Now</h3>
+        <p class="dek">The reason you feel lied to isn't a conspiracy — it's a business model. For fifty years a handful of companies decided what a country was allowed to know. The gatekeepers didn't lose to another network. They lost to a phone.</p>
+        <div class="byline">Dispatch №01 <span class="sep">/</span> The Independence Beat</div>
+      </article>
+
+      <!-- secondary cards -->
+      <article class="card reveal" data-stag style="--i:1">
+        <div class="thumb">
+          <span class="cat">Infrastructure</span>
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <rect width="800" height="500" fill="#0B1B2E"/>
+              <g stroke="#20374f" stroke-width="4" fill="none">
+                <path d="M80 420 L80 180 L200 120 L200 420"/>
+                <path d="M240 420 L240 220 L360 160 L360 420"/>
+                <path d="M120 180 L120 420 M160 200 L160 420"/>
+              </g>
+              <path d="M420 430 Q560 250 720 250" stroke="#C8102E" stroke-width="5" fill="none"/>
+              <circle cx="720" cy="250" r="10" fill="#C8102E"/>
+              <path d="M500 430 L500 300 L560 280 L620 300 L620 430" fill="#16283c" stroke="#2a4562" stroke-width="3"/>
+              <rect x="0" y="430" width="800" height="6" fill="#22384f"/>
+            </svg>
+          </div>
+        </div>
+        <h3>We Used to Build Things</h3>
+        <p class="dek">We built the interstate in 35 years. Now we can't build a train station in 15. Somewhere we traded builders for managers — and decline is a choice we can un-choose.</p>
+        <div class="byline">Film №02 <span class="sep">/</span> The Build Series</div>
+      </article>
+
+      <article class="card reveal" data-stag style="--i:2">
+        <div class="thumb">
+          <span class="cat">Culture</span>
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <rect width="800" height="500" fill="#0B1B2E"/>
+              <g stroke="#22384f" stroke-width="3">
+                <path d="M100 400 H700 M100 320 H700 M100 240 H700 M100 160 H700"/>
+              </g>
+              <path d="M120 400 L280 250 L440 300 L600 130 L700 190" fill="none" stroke="#C8102E" stroke-width="5"/>
+              <circle cx="600" cy="130" r="9" fill="#C8102E"/>
+              <text x="640" y="120" font-family="Georgia,serif" font-size="34" fill="#F4F1E8">★</text>
+              <text x="120" y="450" font-family="Georgia,serif" font-size="26" fill="#4a627d" font-style="italic">raise the bar</text>
+            </svg>
+          </div>
+        </div>
+        <h3>Excellence Isn't a Bad Word</h3>
+        <p class="dek">Somewhere we started apologizing for wanting to be the best. Every good thing in your life was made by someone who refused to be average. Raise the bar — then clear it.</p>
+        <div class="byline">Essay №03 <span class="sep">/</span> On Standards</div>
+      </article>
+
+      <!-- rail list -->
+      <article class="card rail reveal" data-stag style="--i:3">
+        <div class="rail-list">
+          <div class="rail-item">
+            <span class="cat">Energy</span>
+            <h4>The Case for American Energy Dominance</h4>
+            <p>Cheap, abundant power built the modern world. The country that keeps the lights on gets to lead it.</p>
+          </div>
+          <div class="rail-item">
+            <span class="cat">Family</span>
+            <h4>The Most Radical Thing You Can Build</h4>
+            <p>Not a startup. A family. The unfashionable institution that outlasts every empire that mocked it.</p>
+          </div>
+          <div class="rail-item">
+            <span class="cat">America</span>
+            <h4>Small Towns Are Coming Back</h4>
+            <p>The comeback stories the coastal desk keeps missing — because they never drove through.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- subscribe -->
+<section class="subscribe" id="subscribe">
+  <div class="wrap reveal">
+    <div class="eyebrow">The Dispatch</div>
+    <h2>Get it before they can spin it.</h2>
+    <p class="blurb">One sharp, unbought dispatch — the best of our films and arguments, straight to your inbox. No noise, no agenda, no unsubscribe games.</p>
+    <form class="sub" id="subForm" novalidate>
+      <input type="email" id="subEmail" name="email" placeholder="you@email.com" aria-label="Email address" required />
+      <button type="submit">Join Free</button>
+    </form>
+    <div class="sub-note" id="subNote">We only email when it's worth your time.</div>
+    <div class="sub-ok" id="subOk">★ You're on the list. Welcome to the Dispatch.</div>
+  </div>
+</section>
+
+<!-- footer -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="fm"><span class="fstar">&#9733;</span>America Dreams</div>
+        <p>Independent American media. Owned by no one. Loyal to America.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h5>Sections</h5>
+          <a href="#latest">Latest</a>
+          <a href="#stands">What We Stand For</a>
+          <a href="#creed">The Creed</a>
+          <a href="#subscribe">The Dispatch</a>
+        </div>
+        <div class="foot-col">
+          <h5>Follow</h5>
+          <a href="#" aria-label="YouTube (coming soon)">YouTube</a>
+          <a href="#" aria-label="X (coming soon)">X / Twitter</a>
+          <a href="#" aria-label="Instagram (coming soon)">Instagram</a>
+          <a href="#" aria-label="TikTok (coming soon)">TikTok</a>
+        </div>
+        <div class="foot-col">
+          <h5>The Brand</h5>
+          <a href="#creed">Editorial Standards</a>
+          <a href="#stands">Independence</a>
+          <a href="#subscribe">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bar">
+      <span>&copy; 2026 America Dreams &nbsp;·&nbsp; <span class="red">E Pluribus Unum</span></span>
+      <span>Independent &nbsp;·&nbsp; American &nbsp;·&nbsp; Unbought</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // staggered reveal on scroll
+  (function(){
+    var els = document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+      });
+    },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(e){io.observe(e);});
+    // failsafe: never leave content permanently hidden (slow observer, crawlers, etc.)
+    setTimeout(function(){els.forEach(function(e){e.classList.add('in');});},2200);
+  })();
+
+  // subscribe — no fake backend. Clearly-labeled front-end confirmation only.
+  (function(){
+    var f=document.getElementById('subForm'),
+        em=document.getElementById('subEmail'),
+        note=document.getElementById('subNote'),
+        ok=document.getElementById('subOk');
+    f.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var v=(em.value||'').trim();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){
+        em.focus();em.style.boxShadow='inset 0 0 0 1px #C8102E';return;
+      }
+      em.style.boxShadow='';
+      f.style.display='none';note.style.display='none';ok.style.display='block';
+      // Store locally so the intent isn't lost; wire to a real list before launch.
+      try{
+        var list=JSON.parse(localStorage.getItem('ad_dispatch')||'[]');
+        list.push({email:v,ts:Date.now()});
+        localStorage.setItem('ad_dispatch',JSON.stringify(list));
+      }catch(e){}
+    });
+  })();
+</script>
+</body>
+</html>
